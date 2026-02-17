@@ -1,0 +1,35 @@
+export const flashcards = [
+    // Python
+    { id: 'py-1', category: 'Python', front: 'What is a list comprehension?', back: 'A concise way to create lists.\n\nSyntax: [expr for item in iterable if condition]\n\nExample: squares = [x**2 for x in range(10)]' },
+    { id: 'py-2', category: 'Python', front: 'Difference between a list and a tuple?', back: 'List: mutable, uses []\nTuple: immutable, uses ()\n\nTuples are faster and can be used as dict keys.' },
+    { id: 'py-3', category: 'Python', front: 'What does *args and **kwargs do?', back: '*args: collects extra positional arguments as a tuple\n**kwargs: collects extra keyword arguments as a dict\n\ndef func(*args, **kwargs): pass' },
+    { id: 'py-4', category: 'Python', front: 'What is a decorator?', back: 'A function that wraps another function to extend its behavior without modifying it.\n\n@decorator\ndef func(): pass\n\nEquivalent to: func = decorator(func)' },
+    { id: 'py-5', category: 'Python', front: 'How does Python garbage collection work?', back: 'Python uses reference counting + cyclic garbage collector.\n\nObjects are freed when reference count reaches 0.\nThe gc module handles circular references.' },
+
+    // SQL
+    { id: 'sql-1', category: 'SQL', front: 'What is the difference between WHERE and HAVING?', back: 'WHERE: filters individual rows BEFORE grouping\nHAVING: filters groups AFTER GROUP BY\n\nHAVING can use aggregate functions, WHERE cannot.' },
+    { id: 'sql-2', category: 'SQL', front: 'What is a CTE?', back: 'Common Table Expression — a temporary named result set.\n\nWITH cte AS (\n  SELECT ...\n)\nSELECT * FROM cte;\n\nImproves readability, can be recursive.' },
+    { id: 'sql-3', category: 'SQL', front: 'INNER JOIN vs LEFT JOIN?', back: 'INNER JOIN: only matching rows from both tables\nLEFT JOIN: all rows from left table + matching from right\n\nLEFT JOIN returns NULLs for non-matching right rows.' },
+    { id: 'sql-4', category: 'SQL', front: 'What are window functions?', back: 'Functions that compute values across a set of rows related to the current row.\n\nExamples: ROW_NUMBER(), RANK(), LAG(), SUM() OVER()\n\nUnlike GROUP BY, they don\'t collapse rows.' },
+    { id: 'sql-5', category: 'SQL', front: 'What is normalization?', back: 'Organizing data to reduce redundancy.\n\n1NF: atomic values, no repeating groups\n2NF: 1NF + no partial dependencies\n3NF: 2NF + no transitive dependencies\n\nTrade-off: fewer anomalies vs more joins.' },
+
+    // Machine Learning
+    { id: 'ml-1', category: 'Machine Learning', front: 'Bias vs Variance tradeoff?', back: 'Bias: error from wrong assumptions (underfitting)\nVariance: error from sensitivity to training data (overfitting)\n\nGoal: find the sweet spot between them.\nComplex models → low bias, high variance\nSimple models → high bias, low variance' },
+    { id: 'ml-2', category: 'Machine Learning', front: 'What is cross-validation?', back: 'A technique to evaluate model performance by splitting data into k folds.\n\n1. Split data into k parts\n2. Train on k-1, test on 1\n3. Repeat k times\n4. Average the scores\n\nReduces risk of overfitting to a single split.' },
+    { id: 'ml-3', category: 'Machine Learning', front: 'L1 vs L2 regularization?', back: 'L1 (Lasso): adds |w| to loss → produces sparse weights (feature selection)\nL2 (Ridge): adds w² to loss → shrinks all weights\n\nElasticNet combines both.\nL1 can zero out features, L2 cannot.' },
+    { id: 'ml-4', category: 'Machine Learning', front: 'Precision vs Recall?', back: 'Precision: TP/(TP+FP) — Of predicted positives, how many correct?\nRecall: TP/(TP+FN) — Of actual positives, how many found?\n\nSpam: want high precision (don\'t lose real email)\nCancer: want high recall (don\'t miss cases)' },
+    { id: 'ml-5', category: 'Machine Learning', front: 'How does Random Forest work?', back: '1. Create multiple decision trees\n2. Each tree trained on a random subset of data (bagging)\n3. Each split considers random subset of features\n4. Final prediction: majority vote (classification) or average (regression)\n\nReduces overfitting compared to single tree.' },
+    { id: 'ml-6', category: 'Machine Learning', front: 'What is gradient descent?', back: 'An optimization algorithm to minimize the loss function.\n\n1. Calculate gradient (direction of steepest increase)\n2. Move in opposite direction\n3. w = w - lr × ∂L/∂w\n4. Repeat until convergence\n\nVariants: SGD, Mini-batch, Adam' },
+
+    // Deep Learning
+    { id: 'dl-1', category: 'Deep Learning', front: 'Why use ReLU over Sigmoid?', back: 'ReLU: f(x) = max(0, x)\n\nAdvantages over Sigmoid:\n1. No vanishing gradient for positive values\n2. Computationally cheap\n3. Sparse activation (better generalization)\n4. Faster convergence\n\nDownside: "dying ReLU" — neurons can stop learning.' },
+    { id: 'dl-2', category: 'Deep Learning', front: 'What is attention mechanism?', back: 'A way for models to focus on relevant parts of input.\n\nAttention(Q,K,V) = softmax(QK^T/√dk) × V\n\nQ: query, K: key, V: value\n\nAllows processing long sequences without information bottleneck. Foundation of Transformers.' },
+    { id: 'dl-3', category: 'Deep Learning', front: 'Batch Normalization — why?', back: 'Normalizes layer inputs to have mean=0, var=1.\n\nBenefits:\n1. Faster training\n2. Higher learning rates\n3. Reduces internal covariate shift\n4. Slight regularization effect\n\nApplied after linear/conv layer, before activation.' },
+    { id: 'dl-4', category: 'Deep Learning', front: 'CNN vs RNN — when to use?', back: 'CNN: spatial data (images, local patterns)\n- Uses convolution filters\n- Parallel processing\n- Fixed input size\n\nRNN: sequential data (text, time series)\n- Uses hidden state\n- Sequential processing\n- Variable length input\n\nTransformers now often replace both!' },
+
+    // Statistics
+    { id: 'stat-1', category: 'Statistics', front: 'What is p-value?', back: 'The probability of observing results at least as extreme as the actual results, assuming the null hypothesis is true.\n\nIf p < α (usually 0.05): reject H₀\nIf p ≥ α: fail to reject H₀\n\np-value is NOT the probability that H₀ is true.' },
+    { id: 'stat-2', category: 'Statistics', front: 'Type I vs Type II error?', back: 'Type I (α): Rejecting H₀ when it\'s true (false positive)\nType II (β): Failing to reject H₀ when it\'s false (false negative)\n\nPower = 1 - β = probability of correctly rejecting H₀\n\nReducing one often increases the other.' },
+    { id: 'stat-3', category: 'Statistics', front: 'Central Limit Theorem?', back: 'The sampling distribution of the sample mean approaches a normal distribution as sample size increases, regardless of the population distribution.\n\nConditions: n ≥ 30 (rule of thumb)\nMean of sampling dist = population mean\nStd = σ/√n' },
+    { id: 'stat-4', category: 'Statistics', front: 'Correlation vs Causation?', back: 'Correlation: two variables move together (statistical relationship)\nCausation: one variable directly causes change in another\n\nCorrelation ≠ Causation!\n\nTo establish causation: controlled experiments, time ordering, ruling out confounders.' },
+];
